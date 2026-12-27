@@ -1,5 +1,5 @@
 {
-  "note": "I multipli sono visualizzazioni divise per la mediana dei video recenti dello stesso account, letti il 27 dicembre 2026. Dicono cosa è già andato bene, non cosa andrà bene.",
+  "note": "I multipli sono visualizzazioni divise per la mediana dei video recenti dello stesso account, letti il 27 dicembre 2026. Sono singoli video riusciti, non medie: per le medie vedi signals.json. Dicono cosa è già andato bene, non cosa andrà bene.",
   "formats": [
     {
       "id": "someone-else",
@@ -49,7 +49,7 @@
           "multiple": 6.9
         }
       ],
-      "watch_out": "Si rovina se fai vedere il finale nel primo secondo."
+      "watch_out": "Si rovina se fai vedere il finale nel primo secondo. Le parole \"sogno\" o \"primo\" da sole non spingono: serve la persona."
     },
     {
       "id": "wrong-price",
@@ -161,7 +161,7 @@
           "multiple": 12.5
         }
       ],
-      "watch_out": "Si rovina se il risultato arriva senza un momento di dubbio."
+      "watch_out": "Si rovina se il risultato arriva senza un momento di dubbio. In italiano regge (1,7x), in inglese no (0,8x)."
     },
     {
       "id": "cheap-vs-expensive",
@@ -189,7 +189,7 @@
           "multiple": 1.2
         }
       ],
-      "watch_out": "Stesso titolo, risultati da 1,2x a 4,7x: il formato aiuta, non garantisce."
+      "watch_out": "Stesso titolo, risultati da 1,2x a 4,7x: il formato aiuta, non garantisce. Sui 14.000 Short il \"vs\" da solo non sposta niente (1,0x): conta la cifra."
     },
     {
       "id": "time-limit",
@@ -217,7 +217,7 @@
           "multiple": 1.3
         }
       ],
-      "watch_out": "In italiano i dati sono deboli (1,1x e 1,3x). Il conto alla rovescia deve vedersi."
+      "watch_out": "In italiano i dati sono deboli (1,1x e 1,3x). Il conto alla rovescia deve vedersi. Pochi dati e discordi fra italiano e inglese."
     },
     {
       "id": "open-or-keep",
@@ -322,20 +322,19 @@
   ],
   "weak_formats": [
     {
-      "name": "Aprire il nuovo set e basta",
-      "median": "0,9x (ITA, 8 video)"
+      "name": "Consigli o mercato",
+      "it": 0.83,
+      "en": 0.87
     },
     {
-      "name": "\"La miglior carta di {set}\"",
-      "median": "0,8x (ENG, 18 video, un solo canale)"
+      "name": "Numero di episodio",
+      "it": 0.7,
+      "en": 0.82
     },
     {
-      "name": "Annunci: live, fiere, eventi",
-      "median": "0,2x (ENG, 5 video)"
-    },
-    {
-      "name": "Consigli di mercato generici",
-      "median": "0,85x (ITA, 10 video)"
+      "name": "Annuncio o promozione",
+      "it": 0.67,
+      "en": 0.68
     }
   ]
 }

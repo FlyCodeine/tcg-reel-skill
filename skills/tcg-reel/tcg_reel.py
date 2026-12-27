@@ -8,8 +8,8 @@
   python3 tcg_reel.py beats script.txt --rate 6.5   sillabe al secondo / syllables per second
   (--json per l'output strutturato / for structured output, - per stdin)
 
-Nessun voto, apposta: provato su canali nuovi non prevedeva le visualizzazioni (README).
-No score, on purpose: tested on unseen channels it did not predict views (README).
+Nessun voto, apposta: il modello migliore arriva a 0,56 su canali nuovi (README).
+No score, on purpose: the best model reached 0.56 on unseen channels (README).
 Solo libreria standard, niente rete. / Standard library only, no network.
 """
 import argparse
@@ -19,39 +19,33 @@ import sys
 
 I = re.IGNORECASE
 
-# (segno, nome it, nome en, regex it, regex en). Segno: + spinta vista nei dati, - freno.
+# Misurati su 14.245 Short di 48 canali: vedi signals.json per l'effetto di ognuno.
+# Measured on 14,245 Shorts from 48 channels: see signals.json for each effect.
+# (segno, nome it, nome en, regex it, regex en). Una regex None = nessun effetto chiaro in quella lingua.
 SIGNALS = [
-    (+1, "protagonista non sei tu", "someone else is the hero",
-     r"\b(lui|lei|un bambino|una bambina|un ragazz\w+|una ragazz\w+|una signora|un signore|un cliente|una cliente|"
-     r"suo (?:padre|figlio|nonno|fratello)|sua (?:madre|figlia|nonna|sorella)|mio (?:padre|nonno|figlio)|mia (?:madre|nonna|figlia)|trovano|voleva)\b",
-     r"\b(he|she|they|him|her|his|their|(?:this|a) (?:kid|boy|girl|dad|mom|couple|customer|stranger)|dad|mom|grandma|grandpa)\b"),
     (+1, "danno, truffa o perdita", "damage, scam or loss",
-     r"\b(distrutt\w+|autodistrugg\w+|strapp\w+|furto|rubat\w+|ladri|truff\w+|fals[aeio]|fake|pers[oaie]|salva(?:re|to|ta)|imbarcat\w+|"
-     r"rovinat\w+|non (?:dovev\w+|può|puó|possono)|buttat\w+)\b",
+     r"\b(distrutt\w+|autodistrugg\w+|strapp\w+|furto|rubat\w+|ladri|truff\w+|fals[aeio]|fake|pers[oaie]|salva(re|to|ta)|"
+     r"imbarcat\w+|rovinat\w+|buttat\w+)\b",
      r"\b(beware|worst|bad|scam\w*|sketchy|risky|hated?|mad|waste\w*|fake|repack\w*|stolen|stole|lost|ruined|destroyed|damaged|upset)\b"),
-    (+1, "primo, sogno, regalo", "first time, dream, gift",
-     r"\b(prima (?:volta|fiera|bustina)|sogn\w+|regal\w+|don(?:ato|ata)|complet(?:are|ato|ata)|aiutat\w+|commoss\w+)\b",
-     r"\b(first|dream|chase|gift\w*|gave|donated|helped|help|complete|surpris\w+|kind(?:est)?|cr(?:y|ied))\b"),
+    (+1, "protagonista non sei tu", "someone else is the hero",
+     r"\b(lui|lei|bambin[oa]|ragazz\w+|signor[ae]|cliente|padre|figli[oa]|nonn[oa]|fratello|madre|sorella|trovano|voleva)\b",
+     r"\b(he|she|they|him|her|his|their|kid|boy|girl|dad|mom|couple|customer|stranger|grandma|grandpa)\b"),
+    (+1, "cifra precisa", "a real figure", r"€|\beuro\b|\$", r"[$£€]\s?\d"),
+    (+1, "Charizard", "Charizard", r"charizard", r"charizard"),
+    (+1, "carta gradata", "graded card", None, r"\b(psa|graded|grading|slab)\b"),
+    (+1, "un ritrovamento", "a find", None, r"\b(found|finding|find)\b"),
+    (+1, "la carta trovata, non l'apertura", "the pull, not the opening",
+     r"\b(god pack|full art|pull\w*)\b", r"\b(pull\w*|god pack|hit)\b"),
     (+1, "esperimento o prova", "experiment or test",
-     r"\b(ho provato|provo a|ho creato|si (?:può|possono)|puoi creare|test|esperimento)\b",
-     r"\b(i tried|we tried|can (?:my|i|you|we)|will \w+|what happens if|experiment)\b"),
-    (+1, "confronto o salto di prezzo", "price gap or versus",
-     r"(\bvs\b|(?:€\s?\d|\d\s?(?:€|euro)).*(?:€\s?\d|\d\s?(?:€|euro)))",
-     r"(\bvs\b|\$\s?\d.*\$\s?\d)"),
-    (+1, "limite di tempo o di scelte", "time or choice limit",
-     r"\b(\d+ secondi|solo \d+|una sola|un solo tentativo)\b",
-     r"\b(\d+ seconds?|only \d+|one chance|\d+ chances?)\b"),
-    (+1, "cifra precisa", "a real figure",
-     r"(€\s?\d|\d[\d.]*\s?(?:€|euro\b)|\$\s?\d)", r"([$£€]\s?\d|\d[\d,]*\s?(?:dollars|bucks))"),
+     r"\b(ho provato|provo a|ho creato|si può|si possono|puoi creare|test|esperimento)\b", None),
     (-1, "annuncio o promozione", "announcement or promo",
-     r"\b(vieni a trovarci|vi aspett\w+|ci vediamo|disponibil[ei] (?:in|da)|passa in negozio|evento|sponsorizzat\w+|offerta|sconto)\b",
-     r"\b(this (?:saturday|sunday|weekend)|come (?:meet|see|visit)|i'?m going to|see you|#?sponsored|available now|sale|discount)\b"),
+     r"\b(vi aspett\w+|ci vediamo|disponibil[ei]|live|offerta|sconto|restock|in arrivo)\b",
+     r"\b(this (saturday|sunday|weekend)|come (meet|see|visit)|i'm going to|see you|sponsored|live|giveaway|sale)\b"),
+    (-1, "numero di episodio nell'hook", "episode number in the hook",
+     r"\b(ep|giorno|parte|part)\.?\s?\d+|\d+/\d+", r"\b(ep|episode|day|part|pt)\.?\s?\d+"),
     (-1, "consigli o mercato in generale", "general advice or market talk",
-     r"\b(mercato|progett\w+|consigli|idee|investiment\w+|cose da sapere|top \d+)\b",
-     r"\b(market update|tips|advice|investing|things to know|top \d+)\b"),
-    (-1, "apertura generica", "generic opening",
-     r"^\W*(?:apro|apriamo|unboxing|spacchett\w+|sbust\w+)\b",
-     r"(^\W*(?:opening|unboxing|let'?s open)\b|\bbest (?:pull|hit|card|set|double)\b|\b(?:too good|too fun|underrated)\b)"),
+     r"\b(mercato|progett\w+|consigli|idee|investi\w+|cose da sapere|top \d+)\b",
+     r"\b(market|tips|advice|invest\w*|things to know|top \d+)\b"),
 ]
 BLOCKERS = [
     ("saluto o preambolo: parti dalla frase dopo", "greeting or preamble: start at the next line",
@@ -84,7 +78,7 @@ def check_hook(text, lang=None):
     k = 0 if lang == "it" else 1
     found = []
     for s in SIGNALS:
-        if re.search(s[3 + k], text, I):
+        if s[3 + k] and re.search(s[3 + k], text, I):
             found.append((s[0], s[1 + k]))
     secs = syllables(text, lang) / RATE[lang]
     if secs > 4.5:

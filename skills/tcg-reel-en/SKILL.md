@@ -16,8 +16,9 @@ a Reel that is ready to shoot. Write the way people talk.
 
 In this folder:
 
+- `signals.json`: what helps and what hurts, measured on 14,245 TCG Shorts.
 - `formats.json`: 12 formats with template, example, on-screen text, evidence
-  and how each one dies, plus 4 weak formats.
+  and how each one dies, plus 3 weak formats.
 - `tcg_reel.py`: checks the hook and the timing.
 
 ```bash
@@ -31,15 +32,15 @@ python3 tcg_reel.py beats script.txt --lang en --target 25
    went wrong. If it is missing, ask one question that covers all of it.
 2. Ask for two or three of the user's own captions or lines, if you have none,
    and match how they talk.
-3. Read `formats.json`.
+3. Read `signals.json` and `formats.json`.
 
 ## Steps
 
 1. **Pick three different formats** that fit the fact. Prefer the ones with
-   evidence from more than one account. If the idea is a weak format (plain
-   opening, announcement, market advice), say so and look for the story inside
-   it: not "opening the new set" but who opens it, what they want and what they
-   stand to lose.
+   evidence from more than one account. Put damage or scam, someone else as the
+   hero and a real figure first: those hold in both languages. If the idea is an
+   announcement, market advice or "episode 12", say so and look for the story
+   inside it. The episode number goes in the caption, not the hook.
 2. **Write three hooks**, with the spoken line and the on-screen text kept
    separate. Spoken: under 3 seconds. On screen: 6 words at most.
 3. **Run `tcg_reel.py hook`.** Fix every BLOCKER. If it finds no driver, ask who

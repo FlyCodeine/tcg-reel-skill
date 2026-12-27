@@ -27,60 +27,78 @@ cp -r skills/tcg-reel skills/tcg-reel-en ~/.claude/skills/
 
 Python 3 is all it needs. No libraries, no keys, no network.
 
-## Where the formats come from
+## The data
 
-Read by hand on 27 December 2026:
+Read on 27 December 2026:
 
-- **Instagram:** 131 Reels from 8 accounts (4 Italian, 4 English)
-- **YouTube:** 224 Shorts from 8 channels (4 Italian, 4 English), plus 118
-  Shorts from 4 channels held back for the check
+- **YouTube:** 14,245 Shorts from 48 TCG channels (15 Italian, 33 English): titles
+  and views
+- **Instagram:** 131 Reels from 8 accounts: numbers and covers, plus the captions of
+  the most viewed
 
-What counts is the multiple: views divided by the median of the videos read from
-the same account. For Reels, numbers and covers were read for all, captions only
-for the most viewed. For Shorts, titles were read.
+Each video is compared with those posted around the same time on the same channel,
+so this measures the title and not the size of the channel.
 
-| what the title contains (YouTube) | ITA | ENG |
+## What helps and what hurts
+
+| in the title | ITA | ENG |
 | --- | --- | --- |
-| experiment or test | 2.7x (8) | 4.3x (4) |
-| damage, scam or loss | 1.6x (13) | 2.4x (12) |
-| price comparison | 2.9x (6) | no data |
-| someone else is the hero | 1 video only | 1.6x (41) |
-| generic opening | 0.9x (8) | 0.8x (18) |
-| announcement | 1 video only | 0.2x (5) |
+| Damage, scam or loss | 1.4x (106; 4 of 4) | 1.6x (236; 13 of 16) |
+| Someone else is the hero | 1.4x (50; 3 of 3) | 1.2x (1,430; 20 of 26) |
+| A real figure | 1.3x (251; 5 of 7) | 1.4x (1,224; 17 of 25) |
+| Charizard | 1.4x (112; 6 of 6) | 1.2x (343; 12 of 18) |
+| Graded card | 1.1x (83; 3 of 4) | 1.4x (268; 16 of 18) |
+| The pull or a god pack | 1.3x (167; 5 of 7) | 1.1x (730; 15 of 20) |
+| A find | 1.1x (150; 3 of 5) | 1.2x (239; 9 of 11) |
+| Experiment | 1.7x (59; 3 of 3) | 0.8x (133; 3 of 7) |
+| Generic opening | 1.0x (335; 3 of 8) | 1.0x (1,841; 9 of 17) |
+| "Vs" comparison | 1.0x (101; 2 of 5) | 1.0x (111; 1 of 3) |
+| Question | 1.0x (611; 7 of 13) | 1.0x (1,499; 12 of 28) |
+| First, dream, gift | 1.1x (85; 2 of 4) | 1.1x (536; 14 of 27) |
+| Advice or market talk | 0.8x (49; 1 of 4) | 0.9x (127; 3 of 8) |
+| Episode number | 0.7x (133; 0 of 4) | 0.8x (1,109; 5 of 15) |
+| Announcement or promo | 0.7x (47; 0 of 4) | 0.7x (97; 2 of 8) |
 
-Median multiple, number of videos in brackets.
+The first number is the average effect on views (1.0x = no effect). In brackets: how
+many videos, and in how many of the measurable channels the effect is positive.
+These are correlations, not proof of cause.
+
+**Corrected since 1.0:** with 224 Shorts, "vs" comparisons seemed to help and generic
+openings seemed to hurt. Across 14,245 neither has any effect.
 
 ## How well it works, honestly
 
-**It does not predict views.** A first version scored hooks. On the channels it
-was written from, it told the best videos from the worst at 0.79 (0.50 is a coin
-flip, 1.00 is perfect). On 4 channels it had never seen it fell to **0.52**: a
-coin flip. The score was removed.
+**It cannot tell you which video will go viral.** I trained a model on the titles of
+37 channels (11,518 Shorts) and tested it once on 11 channels it had never seen
+(2,727 Shorts). The task: given one video that did well and one that did badly on the
+same channel, pick the one that did well.
 
-| check channels | result |
+| | result |
 | --- | --- |
-| pokebiscotto (ITA) | 0.58 |
-| CartemaYT (ITA) | 0.55 |
-| CoopsCollection (ENG) | 0.51 |
-| pokedgeofficial (ENG) | 0.43 |
+| flipping a coin | 50% |
+| general model, unseen channels | **56%** |
+| model trained on the channel's own history | 54% |
 
-Two more channels were read for the check, but they reuse almost the same title
-every time, so they cannot be judged this way. One of them shows the limit well:
-30 episodes with the same title run from 173,000 to 4.3 million views.
+Going from 22 to 37 training channels did not raise the result: the limit is not the
+data but the title, which says little. The very same title, repeated on the same
+channel, swings by about 1.7 times up or down. Editing, first frame, face, timing and
+the algorithm do the rest.
 
-So the formats are a good place to start, not a guarantee. Other limits:
+That is why the model is not included and the tool gives no score. Other limits:
 
-- YouTube titles are not the first line spoken in the video.
-- There are few accounts and nearly all are Pokémon.
-- Some spikes are pinned posts or collaborations with other creators.
+- A Short's title is not the first line spoken in the video.
+- The large dataset is YouTube, not Instagram.
+- The channels are nearly all Pokémon, with fewer Italian ones.
 - `tcg_reel.py` matches words, not ideas.
 - Timing assumes an average speaking rate: time yourself and use `--rate`.
+
+The titles collected are not in the repo, because they belong to their authors.
 
 ## Files
 
 ```
-skills/tcg-reel/       SKILL.md, formats.json, tcg_reel.py   (Italian)
-skills/tcg-reel-en/    SKILL.md, formats.json, tcg_reel.py   (English)
+skills/tcg-reel/       SKILL.md, signals.json, formats.json, tcg_reel.py   (Italian)
+skills/tcg-reel-en/    SKILL.md, signals.json, formats.json, tcg_reel.py   (English)
 tests/test_tcg.py      python3 tests/test_tcg.py
 ```
 

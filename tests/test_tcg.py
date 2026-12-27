@@ -22,7 +22,7 @@ def ok(cond, msg):
 ok((ROOT / "tcg-reel/tcg_reel.py").read_bytes() == (ROOT / "tcg-reel-en/tcg_reel.py").read_bytes(), "script diversi")
 for skill, lang in (("tcg-reel", "it"), ("tcg-reel-en", "en")):
     data = json.loads((ROOT / skill / "formats.json").read_text(encoding="utf-8"))
-    ok(len(data["formats"]) == 12 and len(data["weak_formats"]) == 4, skill)
+    ok(len(data["formats"]) == 12 and len(data["weak_formats"]) == 3, skill)
     head = (ROOT / skill / "SKILL.md").read_text(encoding="utf-8")
     ok(re.search(r"^name: %s$" % skill, head, re.M), "name")
     for f in data["formats"]:
@@ -37,7 +37,13 @@ for t, lang in (("Ciao ragazzi, oggi apriamo il nuovo set", "it"), ("In questo v
                 ("Non scorrere!", "it"), ("Hey guys, welcome back", "en"), ("Stop scrolling right now", "en"),
                 ("In this video I open packs", "en")):
     ok(T.check_hook(t, lang)["blockers"], t)
-ok("apertura generica" in T.check_hook("Apro la nuova ETB", "it")["weak_points"], "apertura")
+ok(not T.check_hook("Apro la nuova ETB", "it")["weak_points"], "apertura: nessun effetto nei dati")
+ok("numero di episodio nell'hook" in T.check_hook("Sopravvalutata? EP. 55", "it")["weak_points"], "episodio")
+ok("announcement or promo" in T.check_hook("Come see us this weekend", "en")["weak_points"], "annuncio")
+ok("a real figure" in T.check_hook("I paid $40 for this", "en")["strengths"], "cifra")
+ok(not T.check_hook("I tried it in a test", "en")["strengths"], "esperimento solo in italiano")
+sig = [json.loads((ROOT / s / "signals.json").read_text(encoding="utf-8"))["signals"] for s in ("tcg-reel", "tcg-reel-en")]
+ok(len(sig[0]) == 15 and [x["it"] for x in sig[0]] == [x["it"] for x in sig[1]], "signals")
 ok("danno, truffa o perdita" in T.check_hook("Mi hanno distrutto la tin", "it")["strengths"], "danno")
 ok("someone else is the hero" in T.check_hook("He came for one card", "en")["strengths"], "hero")
 ok("score" not in T.check_hook("x", "it"), "niente voto")

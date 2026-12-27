@@ -16,8 +16,9 @@ Reel pronto da girare. Rispondi in italiano parlato.
 
 In questa cartella:
 
+- `signals.json`: cosa spinge e cosa frena, misurato su 14.245 Short TCG.
 - `formats.json`: 12 formati con template, esempio, testo a schermo, prove e
-  come si rovinano, più 4 formati deboli.
+  come si rovinano, più 3 formati deboli.
 - `tcg_reel.py`: controlla hook e tempi.
 
 ```bash
@@ -31,14 +32,15 @@ python3 tcg_reel.py beats script.txt --lang it --target 25
    vale, cosa è andato storto. Se manca, fai una sola domanda che chiede tutto.
 2. Chiedi due o tre caption o frasi dell'utente, se non le hai, per copiarne il
    modo di parlare.
-3. Leggi `formats.json`.
+3. Leggi `signals.json` e `formats.json`.
 
 ## Procedimento
 
 1. **Scegli tre formati diversi** adatti al fatto. Preferisci quelli con prove
-   su più account. Se l'idea è un formato debole (apertura generica, annuncio,
-   consiglio di mercato), dillo e cerca la storia che c'è dentro: non "apro il
-   nuovo set" ma chi lo apre, cosa cerca e cosa rischia.
+   su più account. Dai la precedenza a danno o truffa, protagonista un altro e
+   cifra precisa: sono gli elementi che reggono in entrambe le lingue. Se l'idea è un
+   annuncio, un consiglio di mercato o "episodio 12", dillo e cerca la storia che
+   c'è dentro. Il numero di episodio va in caption, non nell'hook.
 2. **Scrivi tre hook**, frase detta e testo a schermo separati. Detta: sotto i
    3 secondi. A schermo: 6 parole al massimo.
 3. **Lancia `tcg_reel.py hook`.** Correggi i BLOCCO. Se non trova nessuna

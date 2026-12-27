@@ -1,0 +1,230 @@
+{
+  "note": "Average effect on views when the title contains this element, within the same channel and period. 1.0 = no effect. 14,245 Shorts, 48 channels, 27 December 2026. Correlation, not proof of cause.",
+  "signals": [
+    {
+      "name": "Damage, scam or loss",
+      "it": {
+        "multiplier": 1.36,
+        "videos": 106,
+        "channels_positive": 4,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 1.56,
+        "videos": 236,
+        "channels_positive": 13,
+        "channels_measured": 16
+      }
+    },
+    {
+      "name": "Someone else is the hero",
+      "it": {
+        "multiplier": 1.44,
+        "videos": 50,
+        "channels_positive": 3,
+        "channels_measured": 3
+      },
+      "en": {
+        "multiplier": 1.22,
+        "videos": 1430,
+        "channels_positive": 20,
+        "channels_measured": 26
+      }
+    },
+    {
+      "name": "A real figure",
+      "it": {
+        "multiplier": 1.33,
+        "videos": 251,
+        "channels_positive": 5,
+        "channels_measured": 7
+      },
+      "en": {
+        "multiplier": 1.36,
+        "videos": 1224,
+        "channels_positive": 17,
+        "channels_measured": 25
+      }
+    },
+    {
+      "name": "Charizard",
+      "it": {
+        "multiplier": 1.43,
+        "videos": 112,
+        "channels_positive": 6,
+        "channels_measured": 6
+      },
+      "en": {
+        "multiplier": 1.21,
+        "videos": 343,
+        "channels_positive": 12,
+        "channels_measured": 18
+      }
+    },
+    {
+      "name": "Graded card",
+      "it": {
+        "multiplier": 1.09,
+        "videos": 83,
+        "channels_positive": 3,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 1.38,
+        "videos": 268,
+        "channels_positive": 16,
+        "channels_measured": 18
+      }
+    },
+    {
+      "name": "The pull or a god pack",
+      "it": {
+        "multiplier": 1.26,
+        "videos": 167,
+        "channels_positive": 5,
+        "channels_measured": 7
+      },
+      "en": {
+        "multiplier": 1.11,
+        "videos": 730,
+        "channels_positive": 15,
+        "channels_measured": 20
+      }
+    },
+    {
+      "name": "A find",
+      "it": {
+        "multiplier": 1.1,
+        "videos": 150,
+        "channels_positive": 3,
+        "channels_measured": 5
+      },
+      "en": {
+        "multiplier": 1.21,
+        "videos": 239,
+        "channels_positive": 9,
+        "channels_measured": 11
+      }
+    },
+    {
+      "name": "Experiment",
+      "it": {
+        "multiplier": 1.69,
+        "videos": 59,
+        "channels_positive": 3,
+        "channels_measured": 3
+      },
+      "en": {
+        "multiplier": 0.81,
+        "videos": 133,
+        "channels_positive": 3,
+        "channels_measured": 7
+      }
+    },
+    {
+      "name": "Generic opening",
+      "it": {
+        "multiplier": 1.04,
+        "videos": 335,
+        "channels_positive": 3,
+        "channels_measured": 8
+      },
+      "en": {
+        "multiplier": 1.0,
+        "videos": 1841,
+        "channels_positive": 9,
+        "channels_measured": 17
+      }
+    },
+    {
+      "name": "\"Vs\" comparison",
+      "it": {
+        "multiplier": 1.02,
+        "videos": 101,
+        "channels_positive": 2,
+        "channels_measured": 5
+      },
+      "en": {
+        "multiplier": 0.97,
+        "videos": 111,
+        "channels_positive": 1,
+        "channels_measured": 3
+      }
+    },
+    {
+      "name": "Question",
+      "it": {
+        "multiplier": 0.99,
+        "videos": 611,
+        "channels_positive": 7,
+        "channels_measured": 13
+      },
+      "en": {
+        "multiplier": 0.97,
+        "videos": 1499,
+        "channels_positive": 12,
+        "channels_measured": 28
+      }
+    },
+    {
+      "name": "First, dream, gift",
+      "it": {
+        "multiplier": 1.1,
+        "videos": 85,
+        "channels_positive": 2,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 1.05,
+        "videos": 536,
+        "channels_positive": 14,
+        "channels_measured": 27
+      }
+    },
+    {
+      "name": "Advice or market talk",
+      "it": {
+        "multiplier": 0.83,
+        "videos": 49,
+        "channels_positive": 1,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 0.87,
+        "videos": 127,
+        "channels_positive": 3,
+        "channels_measured": 8
+      }
+    },
+    {
+      "name": "Episode number",
+      "it": {
+        "multiplier": 0.7,
+        "videos": 133,
+        "channels_positive": 0,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 0.82,
+        "videos": 1109,
+        "channels_positive": 5,
+        "channels_measured": 15
+      }
+    },
+    {
+      "name": "Announcement or promo",
+      "it": {
+        "multiplier": 0.67,
+        "videos": 47,
+        "channels_positive": 0,
+        "channels_measured": 4
+      },
+      "en": {
+        "multiplier": 0.68,
+        "videos": 97,
+        "channels_positive": 2,
+        "channels_measured": 8
+      }
+    }
+  ]
+}

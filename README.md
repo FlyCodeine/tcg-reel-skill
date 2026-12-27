@@ -27,60 +27,77 @@ cp -r skills/tcg-reel skills/tcg-reel-en ~/.claude/skills/
 
 Serve solo Python 3. Nessuna libreria, nessuna chiave, niente rete.
 
-## Da dove vengono i formati
+## I dati
 
-Letti a mano il 27 dicembre 2026:
+Letti il 27 dicembre 2026:
 
-- **Instagram:** 131 Reel di 8 account (4 italiani, 4 inglesi)
-- **YouTube:** 224 Short di 8 canali (4 italiani, 4 inglesi), più 118 Short di 4
-  canali tenuti da parte per la verifica
+- **YouTube:** 14.245 Short di 48 canali TCG (15 italiani, 33 inglesi): titoli e
+  visualizzazioni
+- **Instagram:** 131 Reel di 8 account: numeri e copertine, più le caption dei più visti
 
-Conta il multiplo: visualizzazioni divise per la mediana dei video letti dello
-stesso account. Dei Reel ho letto numeri e copertine di tutti, e la caption solo
-dei più visti. Degli Short ho letto i titoli.
+Ogni video è confrontato con quelli usciti nello stesso periodo sullo stesso
+canale, così si misura il titolo e non la dimensione del canale.
 
-| cosa c'è nel titolo (YouTube) | ITA | ENG |
+## Cosa spinge e cosa frena
+
+| nel titolo | ITA | ENG |
 | --- | --- | --- |
-| esperimento o prova | 2,7x (8) | 4,3x (4) |
-| danno, truffa o perdita | 1,6x (13) | 2,4x (12) |
-| confronto di prezzo | 2,9x (6) | nessun dato |
-| protagonista un altro | 1 solo video | 1,6x (41) |
-| apertura generica | 0,9x (8) | 0,8x (18) |
-| annuncio | 1 solo video | 0,2x (5) |
+| Danno, truffa o perdita | 1,4x (106; 4 su 4) | 1,6x (236; 13 su 16) |
+| Protagonista un altro | 1,4x (50; 3 su 3) | 1,2x (1.430; 20 su 26) |
+| Cifra precisa | 1,3x (251; 5 su 7) | 1,4x (1.224; 17 su 25) |
+| Charizard | 1,4x (112; 6 su 6) | 1,2x (343; 12 su 18) |
+| Carta gradata | 1,1x (83; 3 su 4) | 1,4x (268; 16 su 18) |
+| Carta trovata o god pack | 1,3x (167; 5 su 7) | 1,1x (730; 15 su 20) |
+| Un ritrovamento | 1,1x (150; 3 su 5) | 1,2x (239; 9 su 11) |
+| Esperimento | 1,7x (59; 3 su 3) | 0,8x (133; 3 su 7) |
+| Apertura generica | 1,0x (335; 3 su 8) | 1,0x (1.841; 9 su 17) |
+| Confronto "vs" | 1,0x (101; 2 su 5) | 1,0x (111; 1 su 3) |
+| Domanda | 1,0x (611; 7 su 13) | 1,0x (1.499; 12 su 28) |
+| Primo, sogno, regalo | 1,1x (85; 2 su 4) | 1,1x (536; 14 su 27) |
+| Consigli o mercato | 0,8x (49; 1 su 4) | 0,9x (127; 3 su 8) |
+| Numero di episodio | 0,7x (133; 0 su 4) | 0,8x (1.109; 5 su 15) |
+| Annuncio o promozione | 0,7x (47; 0 su 4) | 0,7x (97; 2 su 8) |
 
-Mediana del multiplo, tra parentesi il numero di video.
+Il primo numero è l'effetto medio sulle visualizzazioni (1,0x = nessun effetto).
+Tra parentesi: quanti video, e in quanti canali l'effetto è positivo su quelli
+misurabili. Sono correlazioni, non prove di causa.
+
+**Corretto rispetto alla 1.0:** con 224 Short il confronto "vs" sembrava spingere e
+l'apertura generica frenare. Su 14.245 nessuno dei due ha effetto.
 
 ## Quanto funziona, onestamente
 
-**Non prevede le visualizzazioni.** Una prima versione dava un voto agli hook.
-Sui canali usati per scriverla distingueva i video migliori dai peggiori con
-0,79 (0,50 è tirare una moneta, 1,00 è perfetto). Sui 4 canali mai visti è
-scesa a **0,52**: una moneta. Il voto è stato tolto.
+**Non sa dirti quale video diventerà virale.** Ho addestrato un modello sui titoli
+di 37 canali (11.518 Short) e l'ho provato una volta sola su 11 canali mai visti
+(2.727 Short). Il compito: tra un video andato bene e uno andato male dello stesso
+canale, indovinare quale è andato bene.
 
-| canali di verifica | risultato |
+| | risultato |
 | --- | --- |
-| pokebiscotto (ITA) | 0,58 |
-| CartemaYT (ITA) | 0,55 |
-| CoopsCollection (ENG) | 0,51 |
-| pokedgeofficial (ENG) | 0,43 |
+| tirare una moneta | 50% |
+| modello generale, canali mai visti | **56%** |
+| modello addestrato sullo storico del canale stesso | 54% |
 
-Altri due canali erano stati letti per la verifica, ma usano quasi sempre lo
-stesso titolo e non si possono valutare così. Uno dei due mostra bene il limite:
-30 episodi con lo stesso titolo vanno da 173.000 a 4,3 milioni di visualizzazioni.
+Passando da 22 a 37 canali di addestramento il risultato non è salito: il limite non
+sono i dati ma il titolo, che dice poco. Lo stesso identico titolo, ripetuto sullo
+stesso canale, varia in media di 1,7 volte in su o in giù. Il resto lo fanno
+montaggio, primo fotogramma, volto, momento e algoritmo.
 
-Quindi i formati sono un buon punto di partenza, non una garanzia. Altri limiti:
+Per questo il modello non è incluso e lo strumento non dà voti. Altri limiti:
 
-- I titoli di YouTube non sono la prima frase detta nel video.
-- Gli account sono pochi e quasi tutti Pokémon.
-- Alcuni picchi vengono da post fissati in alto o fatti con altri creator.
+- Il titolo di uno Short non è la prima frase detta nel video.
+- I dati grandi vengono da YouTube, non da Instagram.
+- I canali sono quasi tutti Pokémon, e gli italiani sono meno.
 - `tcg_reel.py` riconosce parole, non idee.
 - I tempi usano una velocità media ipotizzata: cronometrati e usa `--rate`.
+
+I titoli raccolti non sono nel repo, perché sono di chi li ha scritti.
 
 ## File
 
 ```
-skills/tcg-reel/       SKILL.md, formats.json, tcg_reel.py   (italiano)
-skills/tcg-reel-en/    SKILL.md, formats.json, tcg_reel.py   (inglese)
+skills/tcg-reel/       SKILL.md, signals.json, formats.json, tcg_reel.py   (italiano)
+skills/tcg-reel-en/    SKILL.md, signals.json, formats.json, tcg_reel.py   (inglese)
 tests/test_tcg.py      python3 tests/test_tcg.py
 ```
 
