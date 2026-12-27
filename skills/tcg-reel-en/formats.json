@@ -1,0 +1,341 @@
+{
+  "note": "Multiples are views divided by the median of the same account's recent videos, read on 27 December 2026. They say what already worked, not what will.",
+  "formats": [
+    {
+      "id": "someone-else",
+      "name": "Someone else is the hero",
+      "template": "{Who} came with {little}. {What happened next}.",
+      "example": "It was his first show. He wanted one card.",
+      "on_screen": "HIS FIRST SHOW",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "BeardDadCardz",
+          "multiple": 17.8
+        },
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "pokesean151",
+          "multiple": 7.0
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "pokesean151",
+          "multiple": 3.4
+        }
+      ],
+      "watch_out": "It dies when the shop becomes the hero, or when the kindness is staged."
+    },
+    {
+      "id": "complete-the-goal",
+      "name": "One card short",
+      "template": "He was {n} cards short of {goal}.",
+      "example": "He was one card short of his master set.",
+      "on_screen": "ONE CARD SHORT",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "pokesean151",
+          "multiple": 14.1
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "pokesean151",
+          "multiple": 6.9
+        }
+      ],
+      "watch_out": "It dies if you show the ending in the first second."
+    },
+    {
+      "id": "wrong-price",
+      "name": "The wrong price",
+      "template": "{Person} offered {low price} for {cards}. They are worth {real price}.",
+      "example": "She offered me five bucks for the whole stack.",
+      "on_screen": "$5 -> {{real value}}",
+      "evidence": [
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "zukan_tcg_it",
+          "multiple": 145.1
+        },
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "zukan_tcg_it",
+          "multiple": 37.1
+        },
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "zukan_tcg_it",
+          "multiple": 28.3
+        },
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "zukan_tcg_it",
+          "multiple": 0.7
+        }
+      ],
+      "watch_out": "The 145x sits on a median of only 250 views, and the same format also did 0.7x. Real, dated prices only."
+    },
+    {
+      "id": "damage",
+      "name": "They destroyed it",
+      "template": "They {destroyed/lost} my {item}.",
+      "example": "The courier lost a box with a Charizard in it.",
+      "on_screen": "LOST IN THE MAIL",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "MakeawishTCG",
+          "multiple": 10.0
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "federic95ita",
+          "multiple": 5.9
+        },
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "broker__brothers",
+          "multiple": 2.7
+        }
+      ],
+      "watch_out": "It dies if the damage is never on camera."
+    },
+    {
+      "id": "scam-warning",
+      "name": "Watch out for this",
+      "template": "Before you buy {product}, look at {detail}.",
+      "example": "This pack has been opened. Look at the seal.",
+      "on_screen": "THIS WAS RESEALED",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "RealBreakingNate",
+          "multiple": 10.1
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "pokebiscotto",
+          "multiple": 11.3
+        }
+      ],
+      "watch_out": "Never accuse a named seller without proof: show the defect, not the person."
+    },
+    {
+      "id": "experiment",
+      "name": "I tried to",
+      "template": "I tried to {odd thing} with {card}.",
+      "example": "I tried to save a badly warped card.",
+      "on_screen": "CAN IT BE SAVED?",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "MakeawishTCG",
+          "multiple": 9.1
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "MakeawishTCG",
+          "multiple": 2.7
+        },
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "RealBreakingNate",
+          "multiple": 12.5
+        }
+      ],
+      "watch_out": "It dies when the result comes with no moment of doubt."
+    },
+    {
+      "id": "cheap-vs-expensive",
+      "name": "Cheap vs expensive",
+      "template": "{Low price} versus {high price}: which one wins?",
+      "example": "Five dollar pack versus hundred dollar pack.",
+      "on_screen": "$5 VS $100",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "federic95ita",
+          "multiple": 4.7
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "federic95ita",
+          "multiple": 2.1
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "federic95ita",
+          "multiple": 1.2
+        }
+      ],
+      "watch_out": "Same title, results from 1.2x to 4.7x: the format helps, it guarantees nothing."
+    },
+    {
+      "id": "time-limit",
+      "name": "Only 5 seconds",
+      "template": "You get {n} seconds to {choice}.",
+      "example": "You get five seconds to pick one card.",
+      "on_screen": "5 SECONDS",
+      "evidence": [
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "RealBreakingNate",
+          "multiple": 26.5
+        },
+        {
+          "platform": "YouTube",
+          "language": "en",
+          "account": "RealBreakingNate",
+          "multiple": 2.8
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "federic95ita",
+          "multiple": 1.3
+        }
+      ],
+      "watch_out": "Weak in the Italian data (1.1x and 1.3x). The countdown must be on screen."
+    },
+    {
+      "id": "open-or-keep",
+      "name": "Open it or keep it sealed?",
+      "template": "{Product}, I paid {price}. Open it or keep it sealed?",
+      "example": "I paid {{price}} for this. Open it or keep it sealed?",
+      "on_screen": "OPEN OR KEEP?",
+      "evidence": [
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "deeppocketmonsterofficial",
+          "multiple": 34.8
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "deeppocketmonsterofficial",
+          "multiple": 27.8
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "deeppocketmonsterofficial",
+          "multiple": 3.0
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "deeppocketmonsterofficial",
+          "multiple": 0.4
+        }
+      ],
+      "watch_out": "It is a series with hundreds of episodes: the two spikes are older and sit at the top of the profile, recent ones mostly land near 1x. Find your own recurring question."
+    },
+    {
+      "id": "big-deal",
+      "name": "The big deal",
+      "template": "{Amount} of cards on the table. Here is how it went.",
+      "example": "Three grand of cards on the table. Here is how it went.",
+      "on_screen": "{{amount}} ON THE TABLE",
+      "evidence": [
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "clovrcards",
+          "multiple": 17.0
+        },
+        {
+          "platform": "Instagram",
+          "language": "en",
+          "account": "clovrcards",
+          "multiple": 3.3
+        }
+      ],
+      "watch_out": "The 17x is a 2024 post at the top of the profile. Ask the customer before filming the deal."
+    },
+    {
+      "id": "collector-meme",
+      "name": "Collector life",
+      "template": "Me and {person} doing {normal thing}, except I have {cards}.",
+      "example": "One photo an hour: my girlfriend's day versus mine.",
+      "on_screen": "HER DAY / MY DAY",
+      "evidence": [
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "pokebiscotto",
+          "multiple": 27.4
+        },
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "pokebiscotto",
+          "multiple": 7.5
+        },
+        {
+          "platform": "YouTube",
+          "language": "it",
+          "account": "pokebiscotto",
+          "multiple": 5.9
+        }
+      ],
+      "watch_out": "It has to be funny to people who do not know the cards."
+    },
+    {
+      "id": "shop-from-zero",
+      "name": "Opening a shop with",
+      "template": "Would you open a card shop with {budget} today?",
+      "example": "Would you open a card shop with ten grand?",
+      "on_screen": "A SHOP WITH $10,000?",
+      "evidence": [
+        {
+          "platform": "Instagram",
+          "language": "it",
+          "account": "broker__brothers",
+          "multiple": 2.1
+        }
+      ],
+      "watch_out": "One solid example only. No earnings promises."
+    }
+  ],
+  "weak_formats": [
+    {
+      "name": "Just opening the new set",
+      "median": "0.9x (ITA, 8 videos)"
+    },
+    {
+      "name": "\"The best pull from {set}\"",
+      "median": "0.8x (ENG, 18 videos, one channel)"
+    },
+    {
+      "name": "Announcements: lives, shows, events",
+      "median": "0.2x (ENG, 5 videos)"
+    },
+    {
+      "name": "Generic market advice",
+      "median": "0.85x (ITA, 10 videos)"
+    }
+  ]
+}
